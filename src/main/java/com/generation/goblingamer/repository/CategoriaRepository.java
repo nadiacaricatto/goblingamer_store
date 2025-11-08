@@ -1,5 +1,13 @@
 package com.generation.goblingamer.repository;
 
-public interface CategoriaRepository {
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.generation.gamergoblin.model.Categoria;
+
+public interface CategoriaRepository extends JpaRepository<Categoria, Long> {
+	
+	public List<Categoria> findAllByTipoContainingIgnoreCase(String tipo);
 
 }
